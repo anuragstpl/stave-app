@@ -1,9 +1,10 @@
 // Turning a song's files into page images: PDFs through pdf.js, photos as they are.
 // Rendered pages are kept in a small cache so turning back and forth is instant.
+import "./polyfills";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
-import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+// One worker, made by us so it carries the polyfills too; pdf.js shares it between documents.
+pdfjs.GlobalWorkerOptions.workerPort = new Worker(new URL("./pdf-worker.ts", import.meta.url), { type: "module" });
 
 const base = new URL("pdfjs/", document.baseURI).href;
 

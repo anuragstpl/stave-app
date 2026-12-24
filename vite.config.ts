@@ -10,6 +10,8 @@ export default defineConfig(() => ({
   //
   // 1. prevent Vite from obscuring rust errors
   clearScreen: false,
+  // pdf.js's worker is an ES module
+  worker: { format: "es" as const },
   // expose TAURI_ENV_DEBUG so release builds pick the live ad units
   envPrefix: ["VITE_", "TAURI_ENV_"],
   // 2. tauri expects a fixed port, fail if that port is not available
