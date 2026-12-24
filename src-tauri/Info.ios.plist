@@ -5,9 +5,9 @@
   <!-- Opening PDF files and setlists from Files and other apps -->
   <key>LSSupportsOpeningDocumentsInPlace</key>
   <false/>
-  <!-- AdMob app ID for Stave (iOS) -->
+  <!-- AdMob app ID: Google's sample ID until an iOS AdMob app exists for Stave -->
   <key>GADApplicationIdentifier</key>
-  <string>ca-app-pub-8720815874378650~8155276744</string>
+  <string>ca-app-pub-3940256099942544~1458002511</string>
   <key>SKAdNetworkItems</key>
   <array>
     <dict>
