@@ -4,11 +4,17 @@ import "./polyfills";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
 
 // One worker, made by us so it carries the polyfills too; pdf.js shares it between documents.
-pdfjs.GlobalWorkerOptions.workerPort = new Worker(new URL("./pdf-worker.ts", import.meta.url), { type: "module" });
+// Started on first use, so the app opens without loading pdf.js's worker.
+function ensureWorker() {
+  if (!pdfjs.GlobalWorkerOptions.workerPort) {
+    pdfjs.GlobalWorkerOptions.workerPort = new Worker(new URL("./pdf-worker.ts", import.meta.url), { type: "module" });
+  }
+}
 
 const base = new URL("pdfjs/", document.baseURI).href;
 
 function loadPdf(data: Uint8Array) {
+  ensureWorker();
   return pdfjs.getDocument({
     data,
     cMapUrl: `${base}cmaps/`,

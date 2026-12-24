@@ -52,5 +52,6 @@ js "(async()=>{document.getElementById('ink-done').click(); document.getElementB
 shot 06-metronome
 js "(async()=>{history.back(); await new Promise(r=>setTimeout(r,2500)); document.getElementById('tab-setlists').click(); return 'setlists'})()"
 shot 07-setlists
-adb logcat -d | grep -iE "stave|mobilekit|Tauri|AndroidRuntime|chromium" | tail -300 > "$OUT/logcat.txt" 2>/dev/null || true
+adb logcat -d | grep -v AppsFilter | grep -iE "stave|mobilekit|Tauri|AndroidRuntime|chromium|FATAL|crash|died|ActivityManager|libc|DEBUG" | tail -600 > "$OUT/logcat.txt" 2>/dev/null || true
+adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null || true
 ls -la "$OUT"
