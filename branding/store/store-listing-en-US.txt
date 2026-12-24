@@ -1,0 +1,40 @@
+TITLE
+Stave: Sheet Music Reader
+
+SHORT DESCRIPTION
+Sheet music & PDF score reader with setlists, page turner pedal & metronome
+
+FULL DESCRIPTION
+Stave is a sheet music reader for your phone and tablet. Import your scores as PDFs or photos of the pages, and play from a full-screen music stand: tap the edge of the screen, swipe, or use a Bluetooth page-turner pedal. Make setlists for gigs, services and lessons, mark up your music with pen and highlighter, and keep a metronome on the stand. Every feature is free: no subscription, no account and no licence to buy twice. One small banner keeps it that way, and it hides while your music is on the stand.
+
+A MUSIC STAND THAT TURNS PAGES YOUR WAY
+• Tap the left or right edge, swipe, or use a Bluetooth page turner or keyboard
+• Half-page turns: the top half of the next page appears first, so you can read ahead
+• Two pages side by side when you turn your tablet sideways
+• Scroll mode for long lead sheets
+• Night mode for dark stages, and the screen stays on while you play
+
+YOUR SCORES STAY UNTOUCHED
+• PDFs and photos are copied in exactly as they are
+• Pen and highlighter notes are kept separately, so they never damage your scores and can always be erased or undone
+• Titles, composers and keys are read from file names, and you can add tags and a tempo to every song
+
+SETLISTS YOU CAN SHARE
+• Put songs in playing order, reorder them in a tap, and play straight through: the next song opens when you turn past the last page
+• Share a whole setlist with your band as one file, with every song and its notes; they open it in Stave
+• Share any single song as a PDF
+
+METRONOME ON THE STAND
+• Clear click with an accented first beat, in 4/4, 3/4, 2/4 or 6/8
+• Tap tempo, and a tempo saved for each song
+
+GOOD FOR
+• Piano, guitar, strings, winds, choirs and worship teams
+• Gigs, rehearsals, lessons and practice
+• Lead sheets, chord charts, lyrics and classical scores
+
+PRIVATE BY DESIGN
+• No account and no sign-up; we run no server
+• Your music stays on your device unless you share it
+
+A free sheet music app, PDF score reader and setlist manager for musicians.
