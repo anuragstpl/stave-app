@@ -1,0 +1,46 @@
+name: iOS launch crash check
+
+# Release build (as on the App Store, with the tracking prompt and live ad units) launched on an
+# iPhone and an iPad simulator, in portrait and landscape; collects any crash report.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crash:
+    runs-on: macos-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: brew install xcodegen
+      - run: npm ci
+      - name: Generate the Xcode project (with Google's ads SDK)
+        run: |
+          npm run tauri ios init -- --ci
+          ruby scripts/ios-add-admob.rb
+          cd src-tauri/gen/apple && xcodegen generate
+      - name: Build (release, simulator)
+        run: |
+          mkdir -p out
+          npm run tauri ios build -- --target aarch64-sim --ci 2>&1 | tail -60 | tee out/build.txt
+          find src-tauri/gen/apple/build -maxdepth 5 -type d -name "*.app" | tee -a out/build.txt
+      - name: Launch on iPhone and iPad simulators
+        run: bash scripts/ios-crash-check.sh out
+      - name: Publish results to the ios-crash branch
+        if: always()
+        run: |
+          mkdir /tmp/r && cp -r out/. /tmp/r/ 2>/dev/null || true
+          cd /tmp/r && git init -q -b ios-crash && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "ios-crash ${GITHUB_SHA::7}" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:ios-crash
