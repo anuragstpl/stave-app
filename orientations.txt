@@ -1,0 +1,20 @@
+    UIDeviceFamily = Array {
+        1
+    }
+    UIRequiredDeviceCapabilities = Array {
+        arm64
+        metal
+    }
+    DTPlatformBuild = 23F81a
+    UISupportedInterfaceOrientations = Array {
+        UIInterfaceOrientationPortrait
+        UIInterfaceOrientationLandscapeLeft
+        UIInterfaceOrientationLandscapeRight
+    }
+    UISupportedInterfaceOrientations~ipad = Array {
+        UIInterfaceOrientationPortrait
+        UIInterfaceOrientationPortraitUpsideDown
+        UIInterfaceOrientationLandscapeLeft
+        UIInterfaceOrientationLandscapeRight
+    }
+}

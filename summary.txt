@@ -1,0 +1,10 @@
+app: src-tauri/gen/apple/build/arm64-sim/Stave.app (Stave)
+Non-fat file: src-tauri/gen/apple/build/arm64-sim/Stave.app/Stave is architecture: arm64
+== iPhone: iPhone 17 Pro Max
+  portrait: running after launch
+  after rotating: running
+  relaunch: running
+== iPad: iPad Air 13-inch
+  portrait: running after launch
+  after rotating: running
+  relaunch: running
